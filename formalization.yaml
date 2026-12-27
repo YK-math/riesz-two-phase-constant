@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The best constant for the Riesz projections onto positive and negative frequencies"
+  description: >-
+    For 1 < p < 2 and 0 < s, the best constant C in the inequality
+    ||(|P+ f|^s + |P- f|^s)^(1/s)||_p <= C ||f||_p on L^p of the circle is K(p,s)^(1/p), where K(p,s) is an explicit
+    maximum of quotients of elementary functions at one or two states (r,t) in [0,1] x [0,pi].
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.CA, math.CV]
+  msc2020: [42A50, 30H10, 47A30]
+
+sources:
+  - title: "Informal proof generated with the AI system Astra 6.3 (unpublished note)"
+    type: other
+    relationship: adapts
+    note: >-
+      The formula and the outline of both bounds follow the note (Theorem 1). The formal proof uses its own
+      regularization of the extremal sequence and a mixture of logarithms with Jensen's formula for the subharmonic
+      step. Theorems 2, 3 and 4 and the numerical examples of the note are not formalized.
+  - title: "Best Constant Inequalities Involving the Analytic and Co-Analytic Projection"
+    type: paper
+    relationship: background
+    url: "https://doi.org/10.1007/978-3-0346-0158-0_15"
+    note: "B. Hollenbeck and I. E. Verbitsky (2010). Source of the problem."
+  - title: "The Hollenbeck-Verbitsky (2010) conjecture is false"
+    type: paper
+    relationship: background
+    url: "https://doi.org/10.5281/zenodo.25551574"
+    note: >-
+      D. Goel, version 8 (23 December 2026). Refutes the conjectured constant and lists the value beyond the
+      conjectured range as open.
+
+status:
+  scope: >-
+    The best constant on the circle for all 1 < p < 2 and 0 < s, with existence and uniqueness of the two projections
+    on L^p. Extremal functions, the real line, and the reduction to finitely many candidates are not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Informal proof completed; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    The circle is R/Z with its Haar probability measure. The projections are described by a predicate on a
+    decomposition f = g + h in terms of Fourier coefficients; existence and almost everywhere uniqueness of the
+    decomposition are proved. The one-state term is defined as a supremum and proved to be attained. The range is
+    1 < p < 2 and 0 < s; the case s = infinity is not included.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorem. No human expert has reviewed the
+    work, and it has not been peer reviewed.
+
+alignment:
+  namespace: RieszTwoPhase
+  statements:
+    - source: "Theorem 1: the best constant to the power p equals K(p, s), for 1 < p < 2 and 0 < s"
+      lean: "RieszTwoPhase.isLeast_constant"
+      module: Solution
+      status: proved
+    - source: "Every f in L^p, 1 < p < 2, is the sum of its two projections, which are in L^p"
+      lean: "RieszTwoPhase.exists_isSplit"
+      module: Solution
+      status: proved
+    - source: "The two projections are determined almost everywhere"
+      lean: "RieszTwoPhase.isSplit_unique"
+      module: Solution
+      status: proved
+    - source: "Both sets of quotients in the definition of K are nonempty and bounded above"
+      lean: "RieszTwoPhase.K_wellDefined"
+      module: Solution
+      status: proved
+    - source: "The first term of the formula is a maximum"
+      lean: "RieszTwoPhase.oneSet_isGreatest"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

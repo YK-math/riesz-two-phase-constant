@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RieszTwoPhase.exists_isSplit",
+    "RieszTwoPhase.isSplit_unique",
+    "RieszTwoPhase.K_wellDefined",
+    "RieszTwoPhase.oneSet_isGreatest",
+    "RieszTwoPhase.isLeast_constant"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
